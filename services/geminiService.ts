@@ -9,7 +9,9 @@ if (!API_KEY) {
   console.warn("Gemini API key not found. Using mock responses. Please set the API_KEY environment variable.");
 }
 
-const ai = new GoogleGenAI({ apiKey: API_KEY });
+// Build the client only when a key exists: the SDK throws on an empty key,
+// which would blank the whole page in demo mode.
+const ai = API_KEY ? new GoogleGenAI({ apiKey: API_KEY }) : null;
 
 const MOCK_COMPATIBILITY_RESPONSE = "High Compatibility Score: 92%. Skills are an excellent match, and the 4-year vesting schedule meets the partner's long-term upside criteria. Both parties are aligned on the high-impact, low-cash nature of this early-stage venture, suggesting a strong foundation for partnership.";
 const MOCK_LEGAL_RESPONSE = "Plain Language Summary: This means the company automatically owns everything you create for them, immediately, as soon as you create it. You are transferring all your rights to the work product to the company, and you can't take it with you if you leave.";
@@ -28,7 +30,7 @@ export const generateCompatibilitySummary = async (founderNeed: string, professi
     
     Professional's Profile: "${professionalProfile}"`;
 
-    const response = await ai.models.generateContent({
+    const response = await ai!.models.generateContent({
       model: 'gemini-2.5-flash',
       contents: prompt,
     });
@@ -51,7 +53,7 @@ export const explainLegalClause = async (clause: string): Promise<string> => {
 
     Legal Text: "${clause}"`;
 
-    const response = await ai.models.generateContent({
+    const response = await ai!.models.generateContent({
       model: 'gemini-2.5-flash',
       contents: prompt,
     });
@@ -76,7 +78,7 @@ export const analyzeSurveyResponse = async (question: string, answer: string): P
 
         Please provide a concise, one-paragraph analysis. Explain why this is a valid fear and a significant risk in a typical Equity-for-Services partnership. Then, briefly explain how a platform that provides standardized legal agreements and automated governance (like SPYN) would mitigate this specific risk.`;
 
-        const response = await ai.models.generateContent({
+        const response = await ai!.models.generateContent({
             model: 'gemini-2.5-flash',
             contents: prompt,
         });
@@ -120,7 +122,7 @@ export const generateMatchScoreAndSummary = async (
     ${professionalPreferences}
     `;
 
-    const response = await ai.models.generateContent({
+    const response = await ai!.models.generateContent({
       model: 'gemini-2.5-flash',
       contents: prompt,
       config: {
@@ -166,7 +168,7 @@ export const explainLegalTerm = async (term: string): Promise<string> => {
 
     Term: "${term}"`;
 
-    const response = await ai.models.generateContent({
+    const response = await ai!.models.generateContent({
       model: 'gemini-2.5-flash',
       contents: prompt,
       config: {
