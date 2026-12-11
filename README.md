@@ -9,7 +9,9 @@
 ## 🚀 Live Prototype
 
 The latest version of the SPYN prototype is available online:
-[SPYN Live Prototype](https://spyn-smart-people-you-need-prototype-448474372841.us-west1.run.app/)
+[SPYN Live Prototype](https://wellytg.github.io/SPYN/)
+
+Demo mode: AI answers are sample responses; no API key is used.
 
 ## 🚀 Key Features
 
@@ -31,7 +33,7 @@ The latest version of the SPYN prototype is available online:
 ### Prerequisites
 
 - Node.js (v20+)
-- A Google Gemini API Key
+- A Google Gemini API Key (optional: without one, the app runs in demo mode with sample AI answers)
 
 ### Local Installation
 
@@ -49,13 +51,15 @@ The latest version of the SPYN prototype is available online:
 3.  **Configure Environment:**
     Create a `.env.local` file in the root directory and add your API key:
     ```env
-    VITE_GEMINI_API_KEY=your_api_key_here
+    GEMINI_API_KEY=your_api_key_here
     ```
+    The key is built into the browser bundle, so use it for local runs only. Never add it to a public build or deploy.
 
 4.  **Run Development Server:**
     ```bash
     npm run dev
     ```
+    Then open http://localhost:3000/SPYN/.
 
 ## 🧪 Testing & Quality
 
